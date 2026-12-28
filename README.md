@@ -91,10 +91,14 @@ If the firmware upgrade via ISAPI is rejected (e.g. Chinese firmware, old versio
    reboot
    ```
 
-3. Build a **gzip** IEfile.tar.gz (R0 uses gzip, not LZMA):
+3. Check on the camera how IEfile.tar.gz is unpacked at boot:
+   ```sh
+   sed -n /IEfile/p /dav/initrun.sh
+   ```
+   If it uses `-axf` or `--lzma`, build the LZMA archive described in [IEfile.tar.gz](#iefiletargz-web-ui-packaging). If it only uses `-zxf`, build a gzip one:
    ```sh
    cd webui
-   tar czf IEfile.tar.gz index.asp style.css app.js
+   tar czf IEfile.tar.gz index.asp style.css app.js rtsp.js h264decoder.js
    ```
 
 4. Transfer and install via TFTP:
@@ -161,18 +165,12 @@ vi cramfs_root/initrun.sh
 
 ## IEfile.tar.gz (web UI packaging)
 
-Despite the `.gz` extension, the compression format depends on the platform:
+Despite the `.gz` extension, the archive is LZMA-compressed on both IPC R2 and IPC R0 (V5.4.800). Bare paths only (no `./` prefix), dictionary 8MB max.
 
-- **IPC R2**: LZMA-compressed. Bare paths only (no `./` prefix), dictionary 8MB max.
-  ```sh
-  cd webui
-  tar cf - index.asp style.css app.js | xz --format=lzma --lzma1=dict=8MiB,lc=3,lp=0,pb=2 > IEfile.tar.gz
-  ```
-- **IPC R0**: Standard gzip.
-  ```sh
-  cd webui
-  tar czf IEfile.tar.gz index.asp style.css app.js
-  ```
+```sh
+cd webui
+tar cf - index.asp style.css app.js rtsp.js h264decoder.js | xz --format=lzma --lzma1=dict=8MiB,lc=3,lp=0,pb=2 > IEfile.tar.gz
+```
 
 ## Building the Modified Firmware
 
