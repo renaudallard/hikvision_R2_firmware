@@ -34,6 +34,21 @@ After reboot, the new web UI is accessible from any browser at `http://CAMERA_IP
 
 > **Warning:** A bad firmware bricks the camera and requires [TFTP recovery](#tftp-recovery).
 
+### Back to Stock
+
+Flash the original English V5.4.800 build 210813 firmware from the new web UI (System > Firmware Upgrade) or with curl:
+
+```sh
+curl -u 'admin:PASSWORD' -X PUT "http://CAMERA_IP/ISAPI/System/updateFirmware" --data-binary @STOCK_FILE.dav
+```
+
+| Platform | Stock firmware | SHA-256 |
+|----------|----------------|---------|
+| IPC R2 | [`digicap.dav`](https://github.com/renaudallard/hikvision_R2_firmware/releases/tag/v5.4.800-recovery) | `d9dd1fbe0581aec1a931b9743299fec872c58bbb5f71cf2645f4d4ede7d246fb` |
+| IPC R0 | [`firmware_base_r0.dav`](https://github.com/renaudallard/hikvision_R2_firmware/releases/tag/v0.0.0-base) | `beb74a5a388ebbe7c17c93fd4a68ed134b00bc136322bc53aa6549d402d8915e` |
+
+Only use the file for your platform. `firmware_base.dav` in the `v0.0.0-base` release is not a stock R2 firmware.
+
 ## New Web UI Features
 
 | Section | Details |
